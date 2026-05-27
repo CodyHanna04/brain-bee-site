@@ -1,10 +1,13 @@
 export default function Footer({ cfg }) {
   return (
-    <footer className="footer">
+    <footer className="footer" role="contentinfo">
       <div className="container footerInner">
         <div>
           <div className="footerBrand">🐝 {cfg.title}</div>
           <p className="footerSmall">{cfg.locationName}</p>
+          <p className="footerSponsor">
+            Sponsored by Stevenson University, Psychology Department &ndash; Morgan State University, Psi Chi Chapter
+          </p>
         </div>
         <div className="footerLinks">
           <a href={`mailto:${cfg.contactEmail}`}>Contact: {cfg.contactEmail}</a>

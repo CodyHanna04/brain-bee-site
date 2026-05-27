@@ -43,8 +43,8 @@ function Countdown() {
     <div className="card" style={{ marginTop: "20px", textAlign: "center" }}>
       <h3>Competition Countdown</h3>
 
-      <p className="big">
-        {timeLeft.days} days • {timeLeft.hours} hours • {timeLeft.minutes} minutes
+      <p className="big" aria-live="polite" aria-label={`${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes until the competition`}>
+        {timeLeft.days} days &bull; {timeLeft.hours} hours &bull; {timeLeft.minutes} minutes
       </p>
 
       <p className="fineprint">
@@ -56,7 +56,7 @@ function Countdown() {
 
 function Home() {
   return (
-    <main>
+    <main id="main-content">
       <Hero cfg={eventConfig} />
 
       <Section id="countdown" title="Competition Countdown">
@@ -71,72 +71,33 @@ function Home() {
         <InfoGrid cfg={eventConfig} />
       </Section>
 
-      <Section
-        id="how"
-        title="How the Competition Works"
-        subtitle="Students are tested on their neuroscience knowledge."
-      >
-        <ul className="bullets">
-          <li>Written and oral multiple-choice neuroscience questions</li>
-          <li>Case studies identifying neurological disorders</li>
-          <li>Brain anatomy identification</li>
-          <li>Brain imaging interpretation (MRI, CT, PET, EEG)</li>
-          <li>Top scorers advance to elimination rounds</li>
-          <li>{eventConfig.notes.eligibility}</li>
-          <li>{eventConfig.notes.sponsorRule}</li>
-          <li>
-            Registration deadline:{" "}
-            <strong>{eventConfig.registrationDeadlineText}</strong>
-          </li>
-          <li>
-            Consent/sponsor forms can be emailed to{" "}
-            <a href={`mailto:${eventConfig.contactEmail}`}>
-              {eventConfig.contactEmail}
-            </a>
-          </li>
-        </ul>
-
-        <div className="callout">
-          <div>
-            <h3>Download the official invitation letter</h3>
-            <p>Includes event details and consent forms.</p>
-          </div>
-
-          <a
-            className="btn btnSecondary"
-            href={eventConfig.links.invitationPdf}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open PDF
-          </a>
-        </div>
-      </Section>
+      {/* ── Reordered: About → Registration → Study → How it works → Questions ── */}
 
       <Section
-        id="questions"
-        title="Sample Brain Bee Questions"
-        subtitle="Examples of the types of questions students may see."
+        id="about"
+        title="About the Brain Bee"
+        subtitle="An international neuroscience competition."
       >
-        <div className="cardGrid">
-          <div className="card">
-            <ul className="bullets compact">
-              <li>Approximately how many neurons are in the human brain?</li>
-              <li>Name the device that measures brain waves.</li>
-              <li>Which neurotransmitter does Prozac affect?</li>
-              <li>The biologic clock is located in what part of the brain?</li>
-            </ul>
-          </div>
+        <p className="lede">
+          The Brain Bee is an international neuroscience competition founded in
+          1999 by neuroscientist Dr. Norbert Myslinski. The competition inspires
+          high school students to explore the brain and pursue careers in
+          neuroscience.
+        </p>
 
-          <div className="card">
-            <ul className="bullets compact">
-              <li>Prosopagnosia is difficulty recognizing what?</li>
-              <li>What chromosome mutation causes Huntington's disease?</li>
-              <li>What does PET stand for in brain imaging?</li>
-              <li>What molecule accumulates in Alzheimer's plaques?</li>
-            </ul>
-          </div>
-        </div>
+        <p className="lede">
+          Students compete locally and may advance to national and international
+          competitions after winning their regional Brain Bee.
+        </p>
+
+        <a
+          className="textLink"
+          href={eventConfig.links.usaBrainBeeChapters}
+          target="_blank"
+          rel="noreferrer"
+        >
+          View USA Brain Bee chapters &rarr;
+        </a>
       </Section>
 
       <Section id="register" title="Registration" subtitle="Ready to sign up?">
@@ -279,30 +240,82 @@ function Home() {
       </Section>
 
       <Section
-        id="about"
-        title="About the Brain Bee"
-        subtitle="An international neuroscience competition."
+        id="how"
+        title="How the Competition Works"
+        subtitle="Students are tested on their neuroscience knowledge."
       >
-        <p className="lede">
-          The Brain Bee is an international neuroscience competition founded in
-          1999 by neuroscientist Dr. Norbert Myslinski. The competition inspires
-          high school students to explore the brain and pursue careers in
-          neuroscience.
-        </p>
+        <ul className="bullets">
+          <li>Written and oral multiple-choice neuroscience questions</li>
+          <li>Case studies identifying neurological disorders</li>
+          <li>Brain anatomy identification</li>
+          <li>Brain imaging interpretation (MRI, CT, PET, EEG)</li>
+          <li>Top scorers advance to elimination rounds</li>
+          <li>{eventConfig.notes.eligibility}</li>
+          <li>{eventConfig.notes.sponsorRule}</li>
+          <li>
+            Registration deadline:{" "}
+            <strong>{eventConfig.registrationDeadlineText}</strong>
+          </li>
+          <li>
+            Consent/sponsor forms can be emailed to{" "}
+            <a href={`mailto:${eventConfig.contactEmail}`}>
+              {eventConfig.contactEmail}
+            </a>
+          </li>
+        </ul>
 
-        <p className="lede">
-          Students compete locally and may advance to national and international
-          competitions after winning their regional Brain Bee.
-        </p>
+        <div className="callout">
+          <div>
+            <h3>Download the official invitation letter</h3>
+            <p>Includes event details and consent forms.</p>
+          </div>
 
-        <a
-          className="textLink"
-          href={eventConfig.links.usaBrainBeeChapters}
-          target="_blank"
-          rel="noreferrer"
-        >
-          View USA Brain Bee chapters →
-        </a>
+          <a
+            className="btn btnSecondary"
+            href={eventConfig.links.invitationPdf}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open PDF
+          </a>
+        </div>
+      </Section>
+
+      <Section
+        id="questions"
+        title="Sample Brain Bee Questions"
+        subtitle="Examples of the types of questions students may see."
+      >
+        <div className="cardGrid">
+          <div className="card">
+            <ul className="bullets compact">
+              <li>Approximately how many neurons are in the human brain?</li>
+              <li>Name the device that measures brain waves.</li>
+              <li>Which neurotransmitter does Prozac affect?</li>
+              <li>The biologic clock is located in what part of the brain?</li>
+            </ul>
+          </div>
+
+          <div className="card">
+            <ul className="bullets compact">
+              <li>Prosopagnosia is difficulty recognizing what?</li>
+              <li>What chromosome mutation causes Huntington's disease?</li>
+              <li>What does PET stand for in brain imaging?</li>
+              <li>What molecule accumulates in Alzheimer's plaques?</li>
+            </ul>
+          </div>
+
+          <div className="card questionsImg">
+            <img
+              src="/brain.png"
+              alt="Colorful brain anatomy diagram showing cortical regions"
+              className="questionsImgEl"
+            />
+            <p className="fineprint" style={{ textAlign: "center", marginTop: "8px" }}>
+              Brain anatomy reference
+            </p>
+          </div>
+        </div>
       </Section>
     </main>
   );

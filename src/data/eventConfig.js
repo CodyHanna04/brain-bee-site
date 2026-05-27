@@ -12,21 +12,21 @@ export const eventConfig = {
   ],
 
   calendar: {
-    startISO: "2026-03-08T12:00:00-05:00",
-    endISO: "2026-03-08T16:00:00-05:00",
+    startISO: "2027-03-07T12:00:00-05:00",
+    endISO: "2027-03-07T16:00:00-05:00",
   },
 
   title: "Baltimore County Brain Bee",
   hostLine:
-    "Hosted by Stevenson University Psychology with Morgan State University partners",
+    "Hosted by Stevenson University Psychology Department & Morgan State University Psi Chi Chapter",
 
-  dateText: "Sunday, March 8, 2026",
+  dateText: "Sunday, March 7, 2027",
   timeText: "12:00 PM – 4:00 PM",
 
-  locationName: "Stevenson University – Manning Academic Center",
+  locationName: "Stevenson University – Manning Academic Center (MAC), Solve Center - Room B",
   address: "11200 Ted Herget Way, Owings Mills, MD 21117",
 
-  registrationDeadlineText: "February 27, 2026 at 5:00 PM",
+  registrationDeadlineText: "February 27, 2027 at 5:00 PM",
 
   contactEmail: "ingrid.tulloch@morgan.edu",
 
